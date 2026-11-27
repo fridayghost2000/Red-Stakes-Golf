@@ -41,15 +41,7 @@ export function ProductDetailSheet({
         </div>
 
         {/* Scrollable Specs */}
-        <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-4 py-4">
-          <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#F8F8F8]">
-            <img
-              src={product.image}
-              alt={product.name}
-              className="h-full w-full object-cover"
-            />
-          </div>
-
+        <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
           <div className="flex items-baseline justify-between">
             <span className="font-[Montserrat] text-2xl font-extrabold text-[#518339] tabular-nums">
               ${product.price.toLocaleString()}
