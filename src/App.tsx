@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { MobileAppShell, type TabId } from "@/components/shell/MobileAppShell"
 import { HomeScreen } from "@/components/screens/HomeScreen"
-import { ShopScreen } from "@/components/screens/ShopScreen"
+import { ShopScreen, type ShopFilterOption } from "@/components/screens/ShopScreen"
 import { ClubScreen } from "@/components/screens/ClubScreen"
 import { SpaceScreen } from "@/components/screens/SpaceScreen"
 import { ProductDetailSheet } from "@/components/cart/ProductDetailSheet"
@@ -10,11 +10,17 @@ import type { RsgProduct } from "@/data/rsgData"
 
 export function App() {
   const [activeTab, setActiveTab] = useState<TabId>("home")
+  const [shopCategory, setShopCategory] = useState<ShopFilterOption>("all")
   const [selectedProduct, setSelectedProduct] = useState<RsgProduct | null>(null)
   const [cartOpen, setCartOpen] = useState(false)
   const [cartItems, setCartItems] = useState<CartItem[]>([])
 
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0)
+
+  const handleBrowseCategory = (category: ShopFilterOption) => {
+    setShopCategory(category)
+    setActiveTab("shop")
+  }
 
   const handleAddToCart = (product: RsgProduct) => {
     setCartItems((prev) => {
@@ -61,6 +67,7 @@ export function App() {
             onClose={() => setCartOpen(false)}
             onUpdateQty={handleUpdateQty}
             onClear={() => setCartItems([])}
+            onBrowseShop={() => handleBrowseCategory("all")}
           />
         </>
       }
@@ -68,17 +75,23 @@ export function App() {
       {activeTab === "home" && (
         <HomeScreen
           onNavigate={setActiveTab}
-          onSelectProduct={setSelectedProduct}
-        />
-      )}
-      {activeTab === "shop" && (
-        <ShopScreen
+          onBrowseCategory={handleBrowseCategory}
           onSelectProduct={setSelectedProduct}
           onAddToCart={handleAddToCart}
         />
       )}
-      {activeTab === "club" && <ClubScreen />}
-      {activeTab === "space" && <SpaceScreen />}
+      {activeTab === "shop" && (
+        <ShopScreen
+          category={shopCategory}
+          onCategoryChange={setShopCategory}
+          onSelectProduct={setSelectedProduct}
+          onAddToCart={handleAddToCart}
+        />
+      )}
+      {activeTab === "club" && <ClubScreen onAddToCart={handleAddToCart} />}
+      {activeTab === "space" && (
+        <SpaceScreen onSelectProduct={setSelectedProduct} />
+      )}
     </MobileAppShell>
   )
 }

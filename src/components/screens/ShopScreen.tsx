@@ -1,123 +1,188 @@
 import { useState } from "react"
-import { Plus, ChevronRight } from "lucide-react"
+import { Plus, Check, Search } from "lucide-react"
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { RSG_PRODUCTS, type ProductCategory, type RsgProduct } from "@/data/rsgData"
 import { cn } from "@/lib/utils"
 
+export type ShopFilterOption = "all" | ProductCategory
+
 interface ShopScreenProps {
+  category: ShopFilterOption
+  onCategoryChange: (category: ShopFilterOption) => void
   onSelectProduct: (product: RsgProduct) => void
   onAddToCart: (product: RsgProduct) => void
 }
 
-type FilterOption = "all" | ProductCategory
+export function ShopScreen({
+  category,
+  onCategoryChange,
+  onSelectProduct,
+  onAddToCart,
+}: ShopScreenProps) {
+  const [query, setQuery] = useState("")
+  const [addedId, setAddedId] = useState<string | null>(null)
 
-const FILTERS: { id: FilterOption; label: string }[] = [
-  { id: "all", label: "All Systems" },
-  { id: "bundles", label: "Studio Bundles" },
-  { id: "monitors", label: "Launch Monitors" },
-]
+  const filtered = RSG_PRODUCTS.filter((p) => {
+    const matchesCat = category === "all" || p.category === category
+    const q = query.trim().toLowerCase()
+    const matchesQuery =
+      !q ||
+      p.name.toLowerCase().includes(q) ||
+      p.subtitle.toLowerCase().includes(q)
+    return matchesCat && matchesQuery
+  })
 
-export function ShopScreen({ onSelectProduct, onAddToCart }: ShopScreenProps) {
-  const [filter, setFilter] = useState<FilterOption>("all")
-
-  const filtered =
-    filter === "all"
-      ? RSG_PRODUCTS
-      : RSG_PRODUCTS.filter((p) => p.category === filter)
+  const handleQuickAdd = (product: RsgProduct) => {
+    onAddToCart(product)
+    setAddedId(product.id)
+    setTimeout(() => {
+      setAddedId((cur) => (cur === product.id ? null : cur))
+    }, 900)
+  }
 
   return (
-    <div className="space-y-3.5 pb-2">
-      <div>
-        <h1 className="font-[Montserrat] text-lg font-extrabold tracking-tight text-[#162135]">
-          Simulators & Monitors
-        </h1>
-        <p className="text-xs text-[#656B76]">
-          Engineered for accurate swing tracking in any room.
-        </p>
+    <div className="space-y-3 pb-2">
+      <div className="flex items-baseline justify-between">
+        <div>
+          <h1 className="text-[18px] font-semibold tracking-tight text-[#171717]">
+            Pro shop
+          </h1>
+          <p className="mt-0.5 text-[12px] text-[#525252]">
+            {filtered.length} products · 365-day money-back guarantee
+          </p>
+        </div>
       </div>
 
-      {/* Category Filter Pills */}
-      <div className="flex gap-1.5 overflow-x-auto pb-1">
-        {FILTERS.map((item) => {
-          const active = filter === item.id
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setFilter(item.id)}
-              className={cn(
-                "shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
-                active
-                  ? "border-[#162135] bg-[#162135] text-white"
-                  : "border-[#E5E5E5] bg-white text-[#656B76] hover:text-[#162135]"
-              )}
-            >
-              {item.label}
-            </button>
-          )
-        })}
+      {/* Search */}
+      <div className="relative">
+        <Search
+          className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#737373]"
+          strokeWidth={1.5}
+        />
+        <Input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search simulators, enclosures, mats..."
+          className="h-9 rounded-md border-black/8 bg-white pl-9 text-[13px]"
+        />
       </div>
 
-      {/* Product List */}
-      <div className="space-y-2.5">
-        {filtered.map((product) => (
-          <div
-            key={product.id}
-            className="rounded-xl border border-[#E5E5E5] bg-white p-3.5 transition-colors hover:border-[#162135]/25"
-          >
-            <div className="flex items-start justify-between gap-2">
-              <button
-                type="button"
-                onClick={() => onSelectProduct(product)}
-                className="flex-1 text-left focus:outline-none"
+      {/* Category Filter Tabs */}
+      <Tabs
+        value={category}
+        onValueChange={(val) => onCategoryChange(val as ShopFilterOption)}
+        className="w-full"
+      >
+        <TabsList className="grid h-9 w-full grid-cols-5 rounded-md bg-[#F4F4F5] p-1">
+          <TabsTrigger value="all" className="rounded px-1 text-[11px]">
+            All
+          </TabsTrigger>
+          <TabsTrigger value="bundles" className="rounded px-1 text-[11px]">
+            Studios
+          </TabsTrigger>
+          <TabsTrigger value="monitors" className="rounded px-1 text-[11px]">
+            Monitors
+          </TabsTrigger>
+          <TabsTrigger value="enclosures" className="rounded px-1 text-[11px]">
+            Bays
+          </TabsTrigger>
+          <TabsTrigger value="gear" className="rounded px-1 text-[11px]">
+            Gear
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
+
+      {/* 2-in-1 Card Grid: Image + Name + Price + Add */}
+      {filtered.length === 0 ? (
+        <Card className="rounded-md border border-black/8 bg-white py-8 text-center ring-0">
+          <CardContent className="px-4">
+            <p className="text-[13px] font-medium text-[#171717]">
+              No matching products
+            </p>
+            <p className="mt-1 text-[12px] text-[#737373]">
+              Try clearing your search or switching categories
+            </p>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="grid grid-cols-2 gap-2.5">
+          {filtered.map((product) => {
+            const isAdded = addedId === product.id
+            return (
+              <Card
+                key={product.id}
+                className="flex flex-col gap-0 overflow-hidden rounded-md border border-black/8 bg-white py-0 ring-0 transition-colors hover:border-black/15"
               >
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-semibold tracking-wider text-[#656B76] uppercase">
-                    {product.category === "bundles"
-                      ? "Studio Bundle"
-                      : "Launch Monitor"}
-                  </span>
-                  {product.tag && (
-                    <span className="rounded bg-[#C93333]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#C93333]">
-                      {product.tag}
-                    </span>
+                <button
+                  type="button"
+                  onClick={() => onSelectProduct(product)}
+                  className={cn(
+                    "aspect-square w-full overflow-hidden border-b border-black/8 bg-white focus:outline-none",
+                    product.imageFit === "contain" ? "p-2" : "p-0"
                   )}
-                </div>
+                >
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    loading="lazy"
+                    className={cn(
+                      "h-full w-full",
+                      product.imageFit === "contain"
+                        ? "object-contain"
+                        : "object-cover"
+                    )}
+                  />
+                </button>
 
-                <h2 className="mt-1 font-[Montserrat] text-sm font-bold text-[#162135]">
-                  {product.name}
-                </h2>
-                <p className="mt-0.5 text-xs text-[#656B76]">
-                  {product.subtitle}
-                </p>
-              </button>
+                <CardContent className="flex flex-1 flex-col justify-between p-2.5">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProduct(product)}
+                    className="text-left focus:outline-none"
+                  >
+                    <h2 className="line-clamp-2 min-h-[2.1rem] text-[12px] leading-[1.35] font-medium text-[#171717]">
+                      {product.name}
+                    </h2>
+                  </button>
 
-              <span className="font-[Montserrat] text-sm font-bold text-[#518339] tabular-nums">
-                ${product.price.toLocaleString()}
-              </span>
-            </div>
+                  <div className="mt-2.5 flex items-center justify-between gap-1 border-t border-black/8 pt-2">
+                    <span className="text-[13px] font-semibold text-[#171717] tabular-nums">
+                      ${product.price.toLocaleString()}
+                    </span>
 
-            <div className="mt-3 flex items-center justify-between border-t border-[#F0F0F0] pt-2.5">
-              <button
-                type="button"
-                onClick={() => onSelectProduct(product)}
-                className="inline-flex items-center text-xs font-semibold text-[#162135] hover:text-[#C93333]"
-              >
-                Specs & Space
-                <ChevronRight className="ml-0.5 h-3.5 w-3.5" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onAddToCart(product)}
-                className="inline-flex items-center gap-1 rounded-lg bg-[#162135] px-2.5 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#C93333]"
-              >
-                <Plus className="h-3 w-3" />
-                Add to Bag
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
+                    <Button
+                      size="sm"
+                      onClick={() => handleQuickAdd(product)}
+                      aria-label={`Add ${product.name} to cart`}
+                      className={cn(
+                        "h-7 rounded px-2 text-[11px] font-medium text-white",
+                        isAdded
+                          ? "bg-[#16A34A] hover:bg-[#16A34A]"
+                          : "bg-[#171717] hover:bg-[#B82929]"
+                      )}
+                    >
+                      {isAdded ? (
+                        <>
+                          <Check className="mr-0.5 h-3.5 w-3.5" strokeWidth={1.5} />
+                          Added
+                        </>
+                      ) : (
+                        <>
+                          <Plus className="mr-0.5 h-3.5 w-3.5" strokeWidth={1.5} />
+                          Add
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }
