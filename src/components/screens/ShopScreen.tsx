@@ -11,9 +11,9 @@ interface ShopScreenProps {
 type FilterOption = "all" | ProductCategory
 
 const FILTERS: { id: FilterOption; label: string }[] = [
-  { id: "all", label: "All Systems" },
-  { id: "bundles", label: "Studio Bundles" },
-  { id: "monitors", label: "Launch Monitors" },
+  { id: "all", label: "All" },
+  { id: "bundles", label: "Studios" },
+  { id: "monitors", label: "Monitors" },
 ]
 
 export function ShopScreen({ onSelectProduct, onAddToCart }: ShopScreenProps) {
@@ -36,7 +36,7 @@ export function ShopScreen({ onSelectProduct, onAddToCart }: ShopScreenProps) {
       </div>
 
       {/* Category Filter Pills */}
-      <div className="flex gap-1.5 overflow-x-auto pb-1">
+      <div className="grid grid-cols-3 gap-1.5">
         {FILTERS.map((item) => {
           const active = filter === item.id
           return (
@@ -45,7 +45,7 @@ export function ShopScreen({ onSelectProduct, onAddToCart }: ShopScreenProps) {
               type="button"
               onClick={() => setFilter(item.id)}
               className={cn(
-                "shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                "rounded-full border px-2.5 py-1.5 text-center text-xs font-semibold transition-colors",
                 active
                   ? "border-[#162135] bg-[#162135] text-white"
                   : "border-[#E5E5E5] bg-white text-[#656B76] hover:text-[#162135]"
@@ -64,36 +64,49 @@ export function ShopScreen({ onSelectProduct, onAddToCart }: ShopScreenProps) {
             key={product.id}
             className="rounded-xl border border-[#E5E5E5] bg-white p-3.5 transition-colors hover:border-[#162135]/25"
           >
-            <div className="flex items-start justify-between gap-2">
+            <div className="flex items-start gap-3">
               <button
                 type="button"
                 onClick={() => onSelectProduct(product)}
-                className="flex-1 text-left focus:outline-none"
+                className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-[#F0F0F0] bg-[#F8F8F8] focus:outline-none"
               >
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-semibold tracking-wider text-[#656B76] uppercase">
-                    {product.category === "bundles"
-                      ? "Studio Bundle"
-                      : "Launch Monitor"}
-                  </span>
-                  {product.tag && (
-                    <span className="rounded bg-[#C93333]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#C93333]">
-                      {product.tag}
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="h-full w-full object-cover"
+                />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onSelectProduct(product)}
+                className="min-w-0 flex-1 text-left focus:outline-none"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[10px] font-semibold tracking-wider text-[#656B76] uppercase">
+                      {product.category === "bundles"
+                        ? "Studio"
+                        : "Monitor"}
                     </span>
-                  )}
+                    {product.tag && (
+                      <span className="rounded bg-[#C93333]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#C93333]">
+                        {product.tag}
+                      </span>
+                    )}
+                  </div>
+                  <span className="font-[Montserrat] text-xs font-bold text-[#518339] tabular-nums">
+                    ${product.price.toLocaleString()}
+                  </span>
                 </div>
 
-                <h2 className="mt-1 font-[Montserrat] text-sm font-bold text-[#162135]">
+                <h2 className="mt-1 truncate font-[Montserrat] text-sm font-bold text-[#162135]">
                   {product.name}
                 </h2>
-                <p className="mt-0.5 text-xs text-[#656B76]">
+                <p className="mt-0.5 line-clamp-1 text-xs text-[#656B76]">
                   {product.subtitle}
                 </p>
               </button>
-
-              <span className="font-[Montserrat] text-sm font-bold text-[#518339] tabular-nums">
-                ${product.price.toLocaleString()}
-              </span>
             </div>
 
             <div className="mt-3 flex items-center justify-between border-t border-[#F0F0F0] pt-2.5">

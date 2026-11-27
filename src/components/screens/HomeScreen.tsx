@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Ruler, ShieldCheck, Flag } from "lucide-react"
+import { ArrowRight, CheckCircle2, ShieldCheck, Flag } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { RSG_PRODUCTS, type RsgProduct } from "@/data/rsgData"
 import type { TabId } from "@/components/shell/MobileAppShell"
@@ -33,60 +33,61 @@ export function HomeScreen({ onNavigate, onSelectProduct }: HomeScreenProps) {
           for every club in your bag.
         </p>
 
-        <div className="mt-4 flex gap-2">
+        <div className="mt-4">
           <Button
             onClick={() => onNavigate("shop")}
-            className="h-9 flex-1 rounded-lg bg-[#C93333] text-xs font-semibold text-white hover:bg-[#A00000]"
+            className="h-9 w-full rounded-lg bg-[#C93333] text-xs font-semibold text-white hover:bg-[#A00000]"
           >
             Shop Simulators
             <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => onNavigate("space")}
-            className="h-9 rounded-lg border-[#E5E5E5] bg-white px-3 text-xs font-semibold text-[#162135] hover:bg-[#F8F8F8]"
-          >
-            <Ruler className="mr-1.5 h-3.5 w-3.5 text-[#656B76]" />
-            Space Fit
           </Button>
         </div>
       </section>
 
       {/* Featured Hardware Card */}
-      <section className="rounded-xl bg-[#1F1F1F] p-4 text-white">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <span className="text-[10px] font-semibold tracking-widest text-[#E5E5E5]/70 uppercase">
-              Featured System
+      <section className="overflow-hidden rounded-xl bg-[#1F1F1F] text-white">
+        <div className="aspect-[16/9] w-full overflow-hidden bg-[#141414]">
+          <img
+            src={flagship.image}
+            alt={flagship.name}
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="p-4">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <span className="text-[10px] font-semibold tracking-widest text-[#E5E5E5]/70 uppercase">
+                Featured System
+              </span>
+              <h2 className="mt-0.5 font-[Montserrat] text-base font-bold tracking-tight">
+                {flagship.name}
+              </h2>
+              <p className="mt-1 text-xs text-white/70">{flagship.subtitle}</p>
+            </div>
+            <span className="shrink-0 rounded-md bg-white/10 px-2 py-1 font-[Montserrat] text-xs font-bold text-white tabular-nums">
+              ${flagship.price.toLocaleString()}
             </span>
-            <h2 className="mt-0.5 font-[Montserrat] text-base font-bold tracking-tight">
-              {flagship.name}
-            </h2>
-            <p className="mt-1 text-xs text-white/70">{flagship.subtitle}</p>
           </div>
-          <span className="shrink-0 rounded-md bg-white/10 px-2 py-1 font-[Montserrat] text-xs font-bold text-white tabular-nums">
-            ${flagship.price.toLocaleString()}
-          </span>
-        </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-3 text-[11px] text-white/80">
-          <div className="flex items-center gap-1.5">
-            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#518339]" />
-            <span>Turn-Key Studio</span>
+          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-3 text-[11px] text-white/80">
+            <div className="flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#518339]" />
+              <span>Turn-Key Studio</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#518339]" />
+              <span>RSG Club Online</span>
+            </div>
           </div>
-          <div className="flex items-center gap-1.5">
-            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#518339]" />
-            <span>RSG Club Online</span>
-          </div>
-        </div>
 
-        <Button
-          variant="secondary"
-          onClick={() => onSelectProduct(flagship)}
-          className="mt-3.5 h-8 w-full rounded-lg bg-white text-xs font-semibold text-[#162135] hover:bg-white/90"
-        >
-          View Specifications
-        </Button>
+          <Button
+            variant="secondary"
+            onClick={() => onSelectProduct(flagship)}
+            className="mt-3.5 h-8 w-full rounded-lg bg-white text-xs font-semibold text-[#162135] hover:bg-white/90"
+          >
+            View Specifications
+          </Button>
+        </div>
       </section>
 
       {/* Quick Actions Grid */}
@@ -107,7 +108,7 @@ export function HomeScreen({ onNavigate, onSelectProduct }: HomeScreenProps) {
 
         <button
           type="button"
-          onClick={() => onNavigate("space")}
+          onClick={() => onNavigate("shop")}
           className="flex flex-col items-start rounded-xl border border-[#E5E5E5] bg-white p-3.5 text-left transition-colors hover:border-[#162135]/30"
         >
           <ShieldCheck className="h-4 w-4 text-[#518339]" />

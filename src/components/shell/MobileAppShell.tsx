@@ -1,25 +1,24 @@
 import type { ReactNode } from "react"
-import { Home, ShoppingBag, Activity, Ruler } from "lucide-react"
+import { Home, Store, Activity, ShoppingCart } from "lucide-react"
 import { useViewport } from "@/hooks/useViewport"
 import { PhoneFrame } from "@/components/shell/PhoneFrame"
 import { cn } from "@/lib/utils"
 
-export type TabId = "home" | "shop" | "club" | "space"
+export type TabId = "home" | "shop" | "club" | "cart"
 
 interface MobileAppShellProps {
   activeTab: TabId
   onTabChange: (tab: TabId) => void
   cartCount: number
-  onOpenCart: () => void
   children: ReactNode
   overlay?: ReactNode
 }
 
 const NAV_ITEMS: { id: TabId; label: string; icon: typeof Home }[] = [
   { id: "home", label: "Home", icon: Home },
-  { id: "shop", label: "Shop", icon: ShoppingBag },
+  { id: "shop", label: "Shop", icon: Store },
   { id: "club", label: "RSG Club", icon: Activity },
-  { id: "space", label: "Space", icon: Ruler },
+  { id: "cart", label: "Cart", icon: ShoppingCart },
 ]
 
 /**
@@ -31,7 +30,6 @@ export function MobileAppShell({
   activeTab,
   onTabChange,
   cartCount,
-  onOpenCart,
   children,
   overlay,
 }: MobileAppShellProps) {
@@ -40,7 +38,7 @@ export function MobileAppShell({
   const appContent = (
     <div className="relative flex h-full w-full flex-col overflow-hidden bg-[#F8F8F8] text-[#162135]">
       {/* Fixed App Header */}
-      <header className="flex h-14 shrink-0 items-center justify-between border-b border-[#E5E5E5] bg-white px-4">
+      <header className="flex h-14 shrink-0 items-center justify-center border-b border-[#E5E5E5] bg-white px-4">
         <button
           type="button"
           onClick={() => onTabChange("home")}
@@ -48,30 +46,15 @@ export function MobileAppShell({
           aria-label="Red Stakes Golf Home"
         >
           <img
-            src="/rsg-logo.png"
+            src="/RSG_MASTER_LOGO.avif"
             alt="Red Stakes Golf"
             className="h-7 w-auto object-contain"
           />
         </button>
-
-        <button
-          type="button"
-          onClick={onOpenCart}
-          className="relative flex h-9 items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#F8F8F8] px-3 text-xs font-semibold text-[#162135] transition-colors hover:border-[#C93333]/40 hover:bg-white"
-          aria-label="Open bag"
-        >
-          <ShoppingBag className="h-3.5 w-3.5 text-[#162135]" />
-          <span className="tabular-nums">Bag</span>
-          {cartCount > 0 && (
-            <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C93333] px-1 text-[10px] font-bold text-white tabular-nums">
-              {cartCount}
-            </span>
-          )}
-        </button>
       </header>
 
       {/* Scrollable Main Content */}
-      <main className="flex-1 overflow-y-auto overscroll-y-contain px-4 py-4">
+      <main className="no-scrollbar flex-1 overflow-y-auto overscroll-y-contain px-4 py-4">
         {children}
       </main>
 
@@ -98,10 +81,17 @@ export function MobileAppShell({
               {isActive && (
                 <span className="absolute top-0 h-0.5 w-8 rounded-full bg-[#C93333]" />
               )}
-              <Icon
-                className="h-5 w-5"
-                strokeWidth={isActive ? 2.25 : 1.75}
-              />
+              <div className="relative">
+                <Icon
+                  className="h-5 w-5"
+                  strokeWidth={isActive ? 2.25 : 1.75}
+                />
+                {item.id === "cart" && cartCount > 0 && (
+                  <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C93333] px-1 text-[9px] font-bold text-white tabular-nums">
+                    {cartCount}
+                  </span>
+                )}
+              </div>
               <span className="font-[Montserrat] tracking-tight">
                 {item.label}
               </span>

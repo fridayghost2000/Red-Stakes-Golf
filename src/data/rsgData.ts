@@ -1,4 +1,4 @@
-export type ProductCategory = "monitors" | "bundles" | "membership"
+export type ProductCategory = "monitors" | "bundles"
 
 export interface RsgProduct {
   id: string
@@ -7,6 +7,7 @@ export interface RsgProduct {
   subtitle: string
   category: ProductCategory
   price: number
+  image: string
   tag?: string
   summary: string
   highlights: string[]
@@ -19,111 +20,117 @@ export const RSG_PRODUCTS: RsgProduct[] = [
     id: "rsg-pro-studio-club",
     handle: "rsg-club-founder-card-studio-edition",
     name: "RSG Pro Studio | Club Edition",
-    subtitle: "Complete Turn-Key Simulator + Club Access",
+    subtitle: "Complete Turn-Key Simulator + RSG Club Engine",
     category: "bundles",
-    price: 2499,
+    price: 16500,
+    image: "/products/rsg-pro-studio-club.png",
     tag: "Flagship",
     summary:
-      "All-in-one American-made indoor golf simulator with dual optical tracking, hitting mat, enclosure, and RSG Club online play.",
+      "Premium American-made indoor golf simulator with dual-camera overhead precision, 9' × 12' × 5' full enclosure, HD projector, 4' × 10' stance mat, and RSG Club game engine.",
     highlights: [
-      "Full club & ball swing telemetry",
-      "RSG Club online competitive play",
+      "RSG Pro Dual-Camera Overhead Simulator",
+      "9' × 12' × 5' full enclosure & HD projector",
+      "4' × 10' stance mat + RSG Club game engine",
       "365-Day Money Back Guarantee",
-      "Built & supported in the USA",
     ],
-    minSpace: "9' H × 10' W × 12' D",
+    minSpace: "9' H × 12' W × 14' D",
     url: "https://rsgolf.com/products/rsg-club-founder-card-studio-edition",
   },
   {
     id: "rsg-pro-studio",
     handle: "rsg-pro-studio-bundle",
     name: "RSG Pro | Studio Edition",
-    subtitle: "Turn-Key Home & Garage Simulator",
+    subtitle: "Dual-Camera Overhead Studio Setup",
     category: "bundles",
-    price: 2199,
+    price: 12650,
+    image: "/products/rsg-pro-studio.jpg",
     tag: "Popular",
     summary:
-      "Everything needed to build your indoor golf space—featuring the RSG Pro Launch Monitor, impact screen enclosure, and turf mat.",
+      "The pinnacle of home golf simulation. RSG Pro combines tour-level dual-camera precision with a complete professional studio enclosure, projector, and hitting surface.",
     highlights: [
-      "RSG Pro Launch Monitor included",
-      "Heavy-duty impact enclosure",
+      "RSG Pro Overhead Dual-Camera System",
+      "Full studio enclosure & HD projector",
       "Works with all clubs in your bag",
       "365-Day Money Back Guarantee",
     ],
-    minSpace: "9' H × 10' W × 12' D",
+    minSpace: "9' H × 12' W × 14' D",
     url: "https://rsgolf.com/products/rsg-pro-studio-bundle",
   },
   {
     id: "rsg-one-studio",
     handle: "rsg-one-studio-bundle",
     name: "RSG One | Studio Edition",
-    subtitle: "Compact Turn-Key Simulator",
+    subtitle: "Complete Dedicated Golf Bay",
     category: "bundles",
-    price: 1599,
+    price: 7250,
+    image: "/products/rsg-one-studio.png",
     summary:
-      "Designed for tighter spaces without sacrificing full-club accuracy. Ideal for spare rooms, basements, and compact garages.",
+      "Build your dedicated golf bay with professional precision. Combines RSG One down-the-line tracking with a full enclosure, projector, and premium hitting surface.",
     highlights: [
       "RSG One Launch Monitor included",
-      "Compact hitting mat & net/screen",
-      "Fast 15-minute setup",
+      "Full enclosure, projector & hitting mat",
+      "Spin-based shot shape & full telemetry",
       "365-Day Money Back Guarantee",
     ],
-    minSpace: "8.5' H × 9' W × 10' D",
+    minSpace: "8.5' H × 10' W × 12' D",
     url: "https://rsgolf.com/products/rsg-one-studio-bundle",
   },
   {
     id: "rsg-one-starter",
     handle: "rsg-one-starter-bundle",
     name: "RSG One | Starter Edition",
-    subtitle: "Essential Home Practice Kit",
+    subtitle: "Streamlined Ready-to-Play Setup",
     category: "bundles",
-    price: 899,
+    price: 3650,
+    image: "/products/rsg-one-starter.png",
     tag: "Best Value",
     summary:
-      "An accessible entry into indoor golf simulation. Practice with real clubs or foam balls anytime.",
+      "Experience professional-grade data tracking in a streamlined, ready-to-play setup. Combines the RSG One camera and sensor system with everything needed to start hitting.",
     highlights: [
       "RSG One Launch Monitor + hitting mat",
       "Instant swing path & face feedback",
-      "Compact footprint for any room",
+      "Compact footprint for home or garage",
       "365-Day Money Back Guarantee",
     ],
-    minSpace: "8' H × 8' W × 9' D",
+    minSpace: "8.5' H × 9' W × 10' D",
     url: "https://rsgolf.com/products/rsg-one-starter-bundle",
   },
   {
     id: "rsg-pro-monitor",
     handle: "rsg-pro-launch-monitor",
     name: "RSG Pro Launch Monitor",
-    subtitle: "Dual-Sensor Optical Launch Monitor",
+    subtitle: "Dual-Camera Overhead Precision",
     category: "monitors",
-    price: 999,
+    price: 7000,
+    image: "/products/rsg-pro-monitor.png",
     summary:
-      "Standalone precision launch monitor engineered in the USA for serious practice, club gapping, and online tournaments.",
+      "RSG Pro delivers premium club and ball data through a dual-camera system built in the USA for consistency, gapping, and competitive online play.",
     highlights: [
       "Ball speed, launch angle & spin",
-      "Clubhead speed & face angle",
-      "Zero subscription required for range",
-      "USB-C & wireless connectivity",
+      "Clubhead speed, path & face angle",
+      "Left- and right-handed friendly",
+      "365-Day Money Back Guarantee",
     ],
-    minSpace: "Monitor only (8' H+)",
+    minSpace: "Overhead mount (9' H+)",
     url: "https://rsgolf.com/products/rsg-pro-launch-monitor",
   },
   {
     id: "rsg-one-monitor",
     handle: "rsg-one-launch-monitor",
     name: "RSG One Launch Monitor",
-    subtitle: "Everyday Optical Swing Tracker",
+    subtitle: "Down-the-Line Optical Tracking",
     category: "monitors",
-    price: 599,
+    price: 3000,
+    image: "/products/rsg-one-monitor.png",
     summary:
-      "Lightweight, portable launch monitor built for all clubs, indoor practice, and casual course rounds.",
+      "Designed for convenience and built for performance, the RSG One features down-the-line tracking and delivers advanced shot data and spin-based shot shape from home.",
     highlights: [
       "Accurate carry & total distance",
-      "Works with real or foam balls",
-      "Portable indoor/outdoor design",
+      "Spin-based shot shape tracking",
+      "Portable indoor/outdoor setup",
       "365-Day Money Back Guarantee",
     ],
-    minSpace: "Monitor only (8' H+)",
+    minSpace: "Down-the-line (8.5' H+)",
     url: "https://rsgolf.com/products/rsg-one-launch-monitor",
   },
 ]
@@ -197,7 +204,7 @@ export const RSG_FAQS: RsgFaq[] = [
     id: "space",
     question: "Do I need a lot of space to set up a simulator?",
     answer:
-      "No. Most setups fit comfortably in a standard garage, basement, or spare room. Use the Room Space Checker above to verify your exact dimensions.",
+      "No. Most setups fit comfortably in a standard garage, basement, or spare room.",
   },
   {
     id: "skill",
